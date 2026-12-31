@@ -1,0 +1,8 @@
+- get input from user
+    - username and password
+    - need to select which term registering for
+    - (optional) select which plan to fill
+
+- preloading everything up until term selection then having it wait until registration opens
+- when using duo, if static, then will break if not updated
+	"Skip for now"
