@@ -1,3 +1,5 @@
+- the links that i go to seem like they would vary every time.
+
 - get input from user
     - username and password
     - need to select which term registering for
