@@ -47,8 +47,9 @@ def run(playwright: Playwright) -> None:
         page.get_by_role("link", name="Course Registration - (Banner)").click()
     page1 = page1_info.value
     page1.get_by_role("link", name="Register for Classes You must").click()
-    # i need to click the terms open for registration dropdown
+    page1.get_by_role("link", name="Select a term...").click()
     page1.get_by_role("combobox", name="Terms Open for Registration", exact=True).fill(registrationTerm) # have the term filled be user input
+    page.wait_for_timeout(2000) # 2 seconds, so the directly subsequent .press("Enter") registers
     page1.get_by_role("combobox", name="Terms Open for Registration", exact=True).press("Enter")
     page1.get_by_role("button", name="Continue").click()
     page1.get_by_role("link", name="Plans").click()

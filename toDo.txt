@@ -9,6 +9,8 @@
 
 - in duo solution, i need to find the exact phrasing of approx"continue to further verification" so it doesn't break down there
 
+- if on VPN 403 forbidden
+
 ____SOLVED____
 1) i need to show the user the duo code somehow.
     solution: run headed
@@ -25,3 +27,6 @@ ____SOLVED____
 
 5) the while loop wasn't working bc it looped quick enough where after the button was clicked, the browser would still be on the page where .is_visible() would return true for the button just clicked
     solution: add timer
+
+6) if i fill the term and don't wait a second, then the enter won't register correctly
+    solution: wait 2seconds
