@@ -24,26 +24,20 @@ def wait_until(hhmm):
 def getRegistrationTerm():
     ################## input sPrIng -> return 2027 Spring
     inputPrint = "- Registration Term (spring, summer, fall, or winter): "
+    validSeasons = {"spring", "summer", "fall", "winter"}
     term = input(inputPrint).strip().lower()
 
     # check if format is correct
     notCorrect = True
-    while notCorrect:
-        if term == "spring":
-            notCorrect = False
-        elif term == "summer":
-            notCorrect = False
-        elif term == "fall":
-            notCorrect = False
-        elif term == "winter":
-            notCorrect = False
-        else:
-            inputPrint = "You must enter one of four seasons(spring, summer, fall, or winter): "
-            term = input(inputPrint).strip().lower()
+    while term not in validSeasons:
+        inputPrint = "You must enter one of four seasons(spring, summer, fall, or winter): "
+        term = input(inputPrint).strip().lower()
     
     # convert to value required by course registration UI
     # i want to take an input of a season and find the year that the season next occurs in
     ################## input sPrIng -> return 2027 Spring
+
+    return 
 
     
 
