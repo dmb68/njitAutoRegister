@@ -25,7 +25,7 @@ def wait_until(datetimeObject):
 def getRegistrationTerm():
     """Checks if user input for term is correct"""
     validSeasons = {"spring", "summer", "fall", "winter"}
-    inputPrint = "- Registration Term (spring, summer, fall, or winter): "
+    inputPrint = "Registration Term (spring, summer, fall, or winter): "
     term = input(inputPrint).strip().lower()
 
     # check if format is correct
@@ -39,7 +39,7 @@ def getRegistrationTerm():
 def getRegistrationTime():
     """Checks if user input for registration opening time is correct"""
     
-    inputPrint = "- What time does registration open? (24-hour time HH:MM): "
+    inputPrint = "What time does registration open? (24-hour time HH:MM): "
     while True:
         try:
             regTime = datetime.strptime(input(inputPrint).strip(), "%H:%M") # try to create datetime object
@@ -54,15 +54,43 @@ def getRegistrationTime():
             return regTime
 
 def run(playwright: Playwright) -> None:
+    ## PRINT PREFACE
+    prompt = (
+        "NJIT AUTO REGISTRATION PROGRAM\n\n"
+        "This program's aim is to quickly register for NJIT classes as soon as registration opens.\n"
+        "It does this by using a local automated browser to\n"
+        "(1) log into njit account\n"
+        "(2) nav to the course registration page\n"
+        "(3) wait until registration opens\n"
+        "(4) register for classes by applying your precreated class registration plan\n\n"
+        "So to ensure that the program runs correctly,\n"
+        "(1) you should have already created a course registration plan for the term you are using this program to register for\n"
+        "(2) have exactly one plan for that term\n"
+        "(3) start the program ~5m before your registration time, so you have enough time to login\n\n"
+        "type 'run' to run the program or 'exit' to exit the program: "
+    )
+
+    # checks if the user wants to continue or exit the program
+    choice = input(prompt).strip().lower()
+    while True:
+        if choice not in {"run", "exit"}: 
+            choice = input("Type 'run' or 'exit': ").strip().lower()
+            continue
+        elif choice == "exit":
+            return
+        else:
+            break
+
+    ## USER INPUT
+    ucid = input("\nUCID: ") # username
+    password = input("Password: ") # password
+    registrationTerm = getRegistrationTerm() 
+    registrationTime = getRegistrationTime() # the time that the program will wait until to run the registration section of this program
+
+    ## SETUP PLAYWRIGHT BROWSER
     browser = playwright.chromium.launch(headless=False)
     context = browser.new_context()
     page = context.new_page()
-
-    ## USER INPUT
-    ucid = input("- UCID: ") # username
-    password = input("- Password: ") # password
-    registrationTerm = getRegistrationTerm() 
-    registrationTime = getRegistrationTime() # the time that the program will wait until to run the registration section of this program
 
     ## NJIT LOGIN
     page.goto("https://my.njit.edu")
