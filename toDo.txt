@@ -30,3 +30,6 @@ ____SOLVED____
 
 6) if i fill the term and don't wait a second, then the enter won't register correctly
     solution: wait 2seconds
+
+7) after i finish the last command "Submit", the program autocloses before the request can go through
+    solution: add loop that waits until user is ready to close the program to do such

@@ -57,6 +57,9 @@ def run(playwright: Playwright) -> None:
     page1.get_by_role("button", name="Add All").click()
     page1.get_by_role("button", name="Submit").click()
 
+    ## WAIT UNTIL USER INDICATES FINISHED
+    while input("Type 'exit' to close window and program: ").strip().lower() != "exit":
+        pass
     # ---------------------
     context.close()
     browser.close()
