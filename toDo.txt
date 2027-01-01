@@ -1,6 +1,10 @@
 - (optional) select which plan to fill
     - get input from user
 
+- (optional) instead of using timers for site navigation and waiting for registration to open, using site scanners so i don't miss things if it takes less or more time
+    - in the case of network latency at opening, waiting for 2s might be short
+    - if they open too early or late then the registration section of program might break
+
 NEED FURTHER INFO GATHERING GROUPING:
 - preloading everything up until term selection then having it wait until registration opens
     - i'm unsure what on the website changes when registration is available
