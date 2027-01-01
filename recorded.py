@@ -22,32 +22,18 @@ def wait_until(hhmm):
         time.sleep(0.5)
 
 def getRegistrationTerm():
-    ################## input sPrIng -> return 2027 Spring
-    inputPrint = "- Registration Term (spring, summer, fall, or winter): "
+    """Checks if user input for term is correct"""
     validSeasons = {"spring", "summer", "fall", "winter"}
+    inputPrint = "- Registration Term (spring, summer, fall, or winter): "
     term = input(inputPrint).strip().lower()
 
     # check if format is correct
-    notCorrect = True
     while term not in validSeasons:
-        inputPrint = "You must enter one of four seasons(spring, summer, fall, or winter): "
+        inputPrint = "You must enter one of four seasons (spring, summer, fall, or winter): "
         term = input(inputPrint).strip().lower()
     
-    # convert to value required by course registration UI
-    # i want to take an input of a season and find the year that the season next occurs in
-    ################## input sPrIng -> return 2027 Spring
-
-    return 
-
-    
-
-    ## my strat is to move from foundational issues like num of tokens, then to more complex issues that wouldn't occur if the previous foundational issue wasn't correct
-    ## or i could simplify by just having them enter one of four seasons, then having it auto convert to appropriate Year Season format
-    # while notCorrect
-        # if term is "spring", then notCorrect is false
-        # elif
-
-    ##########3 i need to capitalize at the end!!!!
+    # once correct, return
+    return term
 
 def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=False)
@@ -56,8 +42,8 @@ def run(playwright: Playwright) -> None:
 
     ## USER INPUT
     ucid = input("- UCID: ") # username
-    password = input("- PASSWORD: ") # password
-    registrationTerm = input("- REGISTRATION TERM\n\nFormat:\nYear Season\n2027 Spring\n2026-2027 Winter\n\nEnter registration term: ") # reg term
+    password = input("- Password: ") # password
+    registrationTerm = getRegistrationTerm() 
     targetTime = input("- TARGET TIME\nThis program logs in, passes duo, and gets to the course registration page, then waits to actually register for the courses.\nIt waits until the time you enter here.\n\nTo ensure correct functioning, enter your time in 24-hr time(military time) and formatted correctly\n\nFormat:\n8AM -> 08:00\n8PM -> 20:00\n7:30PM -> 19:30\n\nEnter target time: ") # the time that the program will wait until to run the registration section of this program
 
     ## NJIT LOGIN
