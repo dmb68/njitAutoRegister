@@ -3,20 +3,21 @@ from playwright.sync_api import Playwright, sync_playwright, expect
 import time
 from datetime import datetime, timedelta
 
-def wait_until(hhmm): 
+def wait_until(datetimeObject): 
     """Wait until a 24-hour time such as "07:30"."""
     # find current time
     now = datetime.now()
 
     # get target time
-    t = datetime.strptime(hhmm, "%H:%M")
+    t = datetimeObject
     target = now.replace(hour=t.hour, minute=t.minute, second=0, microsecond=0)
     shiftedTarget = target + timedelta(seconds=2)
 
-    if target <= now:              # already passed today
+    if target <= now: # already passed today
         print("Already past target time! starting now")
         return
 
+    # wait until registration/targeted time
     print("Waiting until", shiftedTarget)
     while datetime.now() < shiftedTarget:
         time.sleep(0.5)
@@ -35,6 +36,23 @@ def getRegistrationTerm():
     # once correct, return
     return term
 
+def getRegistrationTime():
+    """Checks if user input for registration opening time is correct"""
+    
+    inputPrint = "- What time does registration open? (24-hour time HH:MM): "
+    while True:
+        try:
+            regTime = datetime.strptime(input(inputPrint).strip(), "%H:%M")
+        except ValueError:
+            print("Your entered time must follow the format HH:MM (ex. 02:19)")
+            continue
+        
+        milTime = input(f"That's {regTime.strftime('%I:%M %p')}. Correct? (y/n): ").strip().lower()
+        if milTime == "n":
+            print("Your entered time must be in 24-hour time (8:13PM -> 20:13)")
+        elif milTime == "y":
+            return regTime
+
 def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=False)
     context = browser.new_context()
@@ -44,7 +62,7 @@ def run(playwright: Playwright) -> None:
     ucid = input("- UCID: ") # username
     password = input("- Password: ") # password
     registrationTerm = getRegistrationTerm() 
-    targetTime = input("- TARGET TIME\nThis program logs in, passes duo, and gets to the course registration page, then waits to actually register for the courses.\nIt waits until the time you enter here.\n\nTo ensure correct functioning, enter your time in 24-hr time(military time) and formatted correctly\n\nFormat:\n8AM -> 08:00\n8PM -> 20:00\n7:30PM -> 19:30\n\nEnter target time: ") # the time that the program will wait until to run the registration section of this program
+    registrationTime = getRegistrationTime() # the time that the program will wait until to run the registration section of this program
 
     ## NJIT LOGIN
     page.goto("https://my.njit.edu")
@@ -81,7 +99,7 @@ def run(playwright: Playwright) -> None:
         page.get_by_role("link", name="Course Registration - (Banner)").click()
     page1 = page1_info.value
 
-    wait_until(targetTime) # wait until target time (will start 2s after target time)
+    wait_until(registrationTime) # wait until target time (will start 2s after target time)
 
     page1.get_by_role("link", name="Register for Classes You must").click()
     page1.get_by_role("link", name="Select a term...").click()
