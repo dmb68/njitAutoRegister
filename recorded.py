@@ -1,6 +1,25 @@
 import re
 from playwright.sync_api import Playwright, sync_playwright, expect
+import time
+from datetime import datetime, timedelta
 
+def wait_until(hhmm): 
+    """Wait until a 24-hour time such as "07:30"."""
+    # find current time
+    now = datetime.now()
+
+    # get target time
+    t = datetime.strptime(hhmm, "%H:%M")
+    target = now.replace(hour=t.hour, minute=t.minute, second=0, microsecond=0)
+    shiftedTarget = target + timedelta(seconds=2)
+
+    if target <= now:              # already passed today
+        print("Already past target time! starting now")
+        return
+
+    print("Waiting until", shiftedTarget)
+    while datetime.now() < shiftedTarget:
+        time.sleep(0.5)
 
 def run(playwright: Playwright) -> None:
     browser = playwright.chromium.launch(headless=False)
@@ -11,6 +30,7 @@ def run(playwright: Playwright) -> None:
     ucid = input("UCID: ") # username
     password = input("Password: ") # password
     registrationTerm = input("Registration term: ") # reg term
+    targetTime = input("Target time(military time HH:MM): ") # the time that the program will wait until to run the registration section of this program
 
     ## NJIT LOGIN
     page.goto("https://my.njit.edu")
@@ -46,6 +66,9 @@ def run(playwright: Playwright) -> None:
     with page.expect_popup() as page1_info:
         page.get_by_role("link", name="Course Registration - (Banner)").click()
     page1 = page1_info.value
+
+    wait_until(targetTime) # wait until target time (will start 2s after target time)
+
     page1.get_by_role("link", name="Register for Classes You must").click()
     page1.get_by_role("link", name="Select a term...").click()
     page1.get_by_role("combobox", name="Terms Open for Registration", exact=True).fill(registrationTerm) # have the term filled be user input
