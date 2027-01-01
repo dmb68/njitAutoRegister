@@ -42,15 +42,15 @@ def getRegistrationTime():
     inputPrint = "- What time does registration open? (24-hour time HH:MM): "
     while True:
         try:
-            regTime = datetime.strptime(input(inputPrint).strip(), "%H:%M")
-        except ValueError:
+            regTime = datetime.strptime(input(inputPrint).strip(), "%H:%M") # try to create datetime object
+        except ValueError: # if there is a ValueError, then time isn't correct 
             print("Your entered time must follow the format HH:MM (ex. 02:19)")
-            continue
+            continue # start at beginning of loop
         
-        milTime = input(f"That's {regTime.strftime('%I:%M %p')}. Correct? (y/n): ").strip().lower()
-        if milTime == "n":
+        milTime = input(f"That's {regTime.strftime('%I:%M %p')}. Correct? (y/n): ").strip().lower() # have user confirm their entered time is correct and in 24-h format
+        if milTime == "n": # if they say it isn't correct, then print hint and start at beginning of loop
             print("Your entered time must be in 24-hour time (8:13PM -> 20:13)")
-        elif milTime == "y":
+        elif milTime == "y": # if they say it is correct, then return registration-time datetime object
             return regTime
 
 def run(playwright: Playwright) -> None:
