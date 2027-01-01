@@ -1,10 +1,27 @@
-- the links that i go to seem like they would vary every time.
-
 - get input from user
-    - username and password
-    - need to select which term registering for
     - (optional) select which plan to fill
+    - use data validation on the following: 
+        - username and password
+        - need to select which term registering for
+        - (optional) select which plan to fill
 
 - preloading everything up until term selection then having it wait until registration opens
-- when using duo, if static, then will break if not updated
-	"Skip for now"
+
+- in duo solution, i need to find the exact phrasing of approx"continue to further verification" so it doesn't break down there
+
+____SOLVED____
+1) i need to show the user the duo code somehow.
+    solution: run headed
+
+2) when using duo, if static, then will break if not updated
+	solution: use while loop to check what buttons are avail
+
+3) get input from user
+    - username and password
+    - need to select which term registering for
+
+4) the links that i go to seem like they would vary every time.
+    solution: just delete the unique links. they were unneeded
+
+5) the while loop wasn't working bc it looped quick enough where after the button was clicked, the browser would still be on the page where .is_visible() would return true for the button just clicked
+    solution: add timer
